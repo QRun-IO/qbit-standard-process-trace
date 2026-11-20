@@ -21,6 +21,7 @@
 package com.kingsrook.qbits.standardprocesstrace.model;
 
 
+import java.time.Instant;
 import java.util.List;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.actions.processes.Status;
@@ -30,6 +31,7 @@ import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qqq.backend.core.model.metadata.fields.AdornmentType;
+import com.kingsrook.qqq.backend.core.model.metadata.fields.DynamicDefaultValueBehavior;
 import com.kingsrook.qqq.backend.core.model.metadata.fields.FieldAdornment;
 import com.kingsrook.qqq.backend.core.model.metadata.fields.ValueTooLongBehavior;
 import com.kingsrook.qqq.backend.core.model.metadata.joins.QJoinMetaData;
@@ -90,6 +92,7 @@ public class ProcessTraceSummaryLine extends QRecordEntity
             .withRecordLabelFields("processTraceId", "status")
             .withSection(new QFieldSection("identity", new QIcon().withName("badge"), Tier.T1, List.of("id", "processTraceId")))
             .withSection(new QFieldSection("data", new QIcon().withName("text_snippet"), Tier.T2, List.of("recordCount", "status", "message")))
+            .withSection(new QFieldSection("dates", new QIcon().withName("schedule"), Tier.T3, List.of("createDate", "modifyDate")))
             .withSection(new QFieldSection("records", new QIcon().withName("view_compact"), Tier.T2).withWidgetName(childJoinName))
             .withExposedJoin(new ExposedJoin().withLabel("Process Trace").withJoinPath(List.of(parentJoinName)).withJoinTable(ProcessTrace.TABLE_NAME))
             .withAssociation(new Association().withName(RECORD_INT_ASSOCIATION_NAME).withAssociatedTableName(ProcessTraceSummaryLineRecordInt.TABLE_NAME).withJoinName(childJoinName));
@@ -123,6 +126,12 @@ public class ProcessTraceSummaryLine extends QRecordEntity
 
    @QAssociation(name = RECORD_INT_ASSOCIATION_NAME)
    private List<ProcessTraceSummaryLineRecordInt> processTraceSummaryLineRecordIntList;
+
+   @QField(isEditable = false, dynamicDefaultValueBehavior = DynamicDefaultValueBehavior.CREATE_DATE)
+   private Instant createDate;
+
+   @QField(isEditable = false, dynamicDefaultValueBehavior = DynamicDefaultValueBehavior.MODIFY_DATE)
+   private Instant modifyDate;
 
 
 
@@ -326,6 +335,68 @@ public class ProcessTraceSummaryLine extends QRecordEntity
    public ProcessTraceSummaryLine withProcessTraceSummaryLineRecordIntList(List<ProcessTraceSummaryLineRecordInt> processTraceSummaryLineRecordIntList)
    {
       this.processTraceSummaryLineRecordIntList = processTraceSummaryLineRecordIntList;
+      return (this);
+   }
+
+
+
+   /*******************************************************************************
+    * Getter for createDate
+    *******************************************************************************/
+   public Instant getCreateDate()
+   {
+      return (createDate);
+   }
+
+
+
+   /*******************************************************************************
+    * Setter for createDate
+    *******************************************************************************/
+   public void setCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+   }
+
+
+
+   /*******************************************************************************
+    * Fluent setter for createDate
+    *******************************************************************************/
+   public ProcessTraceSummaryLine withCreateDate(Instant createDate)
+   {
+      this.createDate = createDate;
+      return (this);
+   }
+
+
+
+   /*******************************************************************************
+    * Getter for modifyDate
+    *******************************************************************************/
+   public Instant getModifyDate()
+   {
+      return (modifyDate);
+   }
+
+
+
+   /*******************************************************************************
+    * Setter for modifyDate
+    *******************************************************************************/
+   public void setModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
+   }
+
+
+
+   /*******************************************************************************
+    * Fluent setter for modifyDate
+    *******************************************************************************/
+   public ProcessTraceSummaryLine withModifyDate(Instant modifyDate)
+   {
+      this.modifyDate = modifyDate;
       return (this);
    }
 
