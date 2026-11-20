@@ -80,6 +80,7 @@ public class ProcessTraceBackendActivityStatsMetaDataProducer extends MetaDataPr
          .withFieldsFromEntity(ProcessTraceBackendActivityStats.class)
          .withSection(SectionFactory.defaultT1("id", "processTraceId", "qqqBackendId", "qqqTableId", "actionName"))
          .withSection(SectionFactory.defaultT2("callCount", "recordCount", "runtimeMillis"))
+         .withSection(SectionFactory.defaultT3("createDate", "modifyDate"))
          .withExposedJoin(new ExposedJoin().withLabel("Process Trace").withJoinPath(List.of(ProcessTraceJoinBackendActivityStatsMetaDataProducer.NAME)).withJoinTable(ProcessTrace.TABLE_NAME));
 
       table.withoutCapabilities(Capability.allWriteCapabilities());
