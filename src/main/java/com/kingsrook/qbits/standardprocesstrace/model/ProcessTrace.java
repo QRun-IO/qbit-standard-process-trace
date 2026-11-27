@@ -67,7 +67,7 @@ import com.kingsrook.qqq.backend.core.model.tables.QQQTable;
    childTables = {
       @ChildTable(
          childTableEntityClass = ProcessTraceSummaryLine.class,
-         joinFieldName = "processTraceSummaryLineId",
+         joinFieldName = "processTraceId",
          childJoin = @ChildJoin(enabled = true),
          childRecordListWidget = @ChildRecordListWidget(label = "Summary Lines", enabled = true, maxRows = 250)),
    }
