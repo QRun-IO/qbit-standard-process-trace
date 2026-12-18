@@ -26,6 +26,8 @@
 package com.kingsrook.qbits.standardprocesstrace;
 
 
+import java.util.Locale;
+import java.util.ResourceBundle;
 import com.kingsrook.qbits.standardprocesstrace.model.ProcessTrace;
 import com.kingsrook.qbits.standardprocesstrace.model.ProcessTraceBackendActivityStats;
 import com.kingsrook.qbits.standardprocesstrace.model.ProcessTraceSummaryLine;
@@ -45,6 +47,8 @@ import com.kingsrook.qqq.backend.core.utils.StringUtils;
  *******************************************************************************/
 public class StandardProcessTraceQBitProducer implements QBitMetaDataProducer<StandardProcessTraceQBitConfig>
 {
+   private static final String VERSION = ResourceBundle.getBundle("com.kingsrook.qbits.standardprocesstrace.artifact", Locale.ROOT).getString("version");
+
    private StandardProcessTraceQBitConfig standardProcessTraceQBitConfig;
 
 
@@ -94,7 +98,7 @@ public class StandardProcessTraceQBitProducer implements QBitMetaDataProducer<St
       QBitMetaData qBitMetaData = new QBitMetaData()
          .withGroupId("com.kingsrook.qbits")
          .withArtifactId("standard-process-trace")
-         .withVersion("0.1.3")
+         .withVersion(VERSION)
          .withNamespace(getNamespace())
          .withConfig(getQBitConfig());
 
