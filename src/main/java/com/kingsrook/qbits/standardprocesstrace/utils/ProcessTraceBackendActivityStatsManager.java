@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -58,8 +63,8 @@ public class ProcessTraceBackendActivityStatsManager
 
    private Map<Long, ProcessStats> stats = Collections.synchronizedMap(new HashMap<>());
 
-   private long CLEANUP_INTERVAL_MILLIS = 60 * 60 * 1000;
-   private long CLEANUP_MAX_AGE         = 12 * 60 * 60 * 1000;
+   private long cleanupIntervalMillis = 60 * 60 * 1000;
+   private long cleanupMaxAge         = 12 * 60 * 60 * 1000;
 
    private ScheduledExecutorService scheduledExecutorService;
 
@@ -120,7 +125,7 @@ public class ProcessTraceBackendActivityStatsManager
    private void scheduleCleanupJob()
    {
       scheduledExecutorService = Executors.newSingleThreadScheduledExecutor(new PrefixedDefaultThreadFactory("ProcessTraceBackendActivityStatsManager-cleanup"));
-      scheduledExecutorService.scheduleAtFixedRate(this::cleanup, CLEANUP_INTERVAL_MILLIS, CLEANUP_INTERVAL_MILLIS, TimeUnit.MILLISECONDS);
+      scheduledExecutorService.scheduleAtFixedRate(this::cleanup, cleanupIntervalMillis, cleanupIntervalMillis, TimeUnit.MILLISECONDS);
    }
 
 
@@ -162,11 +167,11 @@ public class ProcessTraceBackendActivityStatsManager
 
    /***************************************************************************
     * clean up stat entries for processes that were originally created before
-    * CLEANUP_MAX_AGE (per {@link #setCleanupMaxAge(long)} milliseconds ago.
+    * cleanupMaxAge (per {@link #setCleanupMaxAge(long)} milliseconds ago.
     ***************************************************************************/
    private void cleanup()
    {
-      long limitStartMillis = System.currentTimeMillis() - CLEANUP_MAX_AGE;
+      long limitStartMillis = System.currentTimeMillis() - cleanupMaxAge;
       LOG.info("Starting cleanup of ProcessTraceBackendActivityStatsManager", logPair("size", stats.size()));
       stats.entrySet().removeIf(entry -> entry.getValue().startMillis < limitStartMillis);
       LOG.info("Finished cleanup of ProcessTraceBackendActivityStatsManager", logPair("size", stats.size()));
@@ -278,7 +283,7 @@ public class ProcessTraceBackendActivityStatsManager
     ***************************************************************************/
    public void setCleanupIntervalMillis(long cleanupIntervalMillis)
    {
-      CLEANUP_INTERVAL_MILLIS = cleanupIntervalMillis;
+      this.cleanupIntervalMillis = cleanupIntervalMillis;
       scheduledExecutorService.shutdown();
       scheduleCleanupJob();
    }
@@ -291,7 +296,7 @@ public class ProcessTraceBackendActivityStatsManager
     ***************************************************************************/
    public void setCleanupMaxAge(long cleanupMaxAge)
    {
-      CLEANUP_MAX_AGE = cleanupMaxAge;
+      this.cleanupMaxAge = cleanupMaxAge;
    }
 
 }

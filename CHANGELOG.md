@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to QBit User Role Permissions will be documented in this file.
+All notable changes to QBit Standard Process Trace will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Proper project structure and documentation
 
 ### Changed
+- Build the local 0.3.0-RC.5 candidate against QQQ 4.3.0-RC.1 with `qbit-build-parent` 3.0.0-RC.1. Publishing remains disabled.
+- Use camel case for the mutable cleanup settings while keeping the existing setters.
 - Updated README to follow QQQ framework standards
 - Improved project documentation and structure
 - Enhanced GitHub repository setup

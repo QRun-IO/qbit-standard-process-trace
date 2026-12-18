@@ -1,9 +1,11 @@
 # qbit-standard-process-trace
 
+**Local build candidate** 0.3.0-RC.5 uses Java 21, QQQ 4.3.0-RC.1 and `qbit-build-parent` 3.0.0-RC.1. The dependency example assumes the candidate is installed locally. Publishing is disabled.
+
 Process execution tracing and logging for QQQ applications.
 
 **For:** QQQ developers who need visibility into ETL process execution  
-**Status:** Stable
+**Status:** Local candidate
 
 ## Why This Exists
 
@@ -24,7 +26,7 @@ This QBit provides automatic tracing for QQQ processes. Every execution is logge
 
 ### Prerequisites
 
-- QQQ application (v4.1.0+)
+- QQQ application using 4.3.0-RC.1
 - Database backend configured
 
 ### Installation
@@ -35,7 +37,7 @@ Add to your `pom.xml`:
 <dependency>
     <groupId>com.kingsrook.qbits</groupId>
     <artifactId>qbit-standard-process-trace</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0-RC.5</version>
 </dependency>
 ```
 
@@ -133,3 +135,12 @@ Stable and production-ready.
 ## License
 
 Apache-2.0 - See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `mvn -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-standard-process-trace:0.3.0-RC.5` to a test application. The entry point is `com.kingsrook.qbits.standardprocesstrace.StandardProcessTraceQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).
